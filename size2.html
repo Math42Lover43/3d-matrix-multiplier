@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <style>
+            body {
+                font-size: 18pt;
+            }
+            td {
+                border: 0pt;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="matrices">
+
+        </div>
+    </body>
+    <script>
+        var matrices = 0;
+        function addmat() {
+            matrices++;
+            document.getElementById(matrices).innerHTML += `<table>
+                <tr>
+                    <table>
+                        <tr>
+
+                        </tr>
+                    </table>
+                </tr>
+            </table>`;
+        }
+    </script>
+</html>
