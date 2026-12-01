@@ -21,8 +21,11 @@
         <div id="matrices">
 
         </div>
-        <button onclick="multiply()">
-            Multiply
+        <button onclick="multiply(false)">
+            Multiply textually
+        </button>
+        <button onclick="multiply(false)">
+            Multiply numerically
         </button>
         <div id="product">
 
@@ -69,7 +72,7 @@
                 </tr>
             </table>`;
         }
-        function multiply() {
+        function multiply(numerically) {
             var matrix = [
                 [
                     [document.getElementById("matrix1r1c1l1").value, document.getElementById("matrix1r1c2l1").value],
@@ -111,6 +114,15 @@
                     [`(${matrix[1][1][0]})(${document.getElementById("matrix4r1c1l1").value}) + (${matrix[1][0][0]})(${document.getElementById("matrix4r2c1l1").value}) + (${matrix[0][0][0]})(${document.getElementById("matrix4r2c1l2").value}) + (${matrix[0][1][0]})(${document.getElementById("matrix4r1c1l2").value})`, `(${matrix[1][1][1]})(${document.getElementById("matrix4r2c2l2").value}) + (${matrix[1][0][1]})(${document.getElementById("matrix4r1c2l2").value}) + (${matrix[0][0][1]})(${document.getElementById("matrix4r1c2l1").value}) + (${matrix[0][1][1]})(${document.getElementById("matrix4r2c2l1").value})`]
                 ]
             ];
+            if(numerically) {
+                for(let a = 0; a < matrix.length; a++) {
+                    for(let b = 0; b < matrix[a].length; b++) {
+                        for(let c = 0; c < matrix[a][b].length; c++) {
+                            matrix[a][b][c] = eval(matrix[a][b][c].replaceAll(")(", ") * ("));
+                        }
+                    }
+                }
+            }
             document.getElementById("product").innerHTML = `<table style="padding-bottom: 10pt;">
                 <tr>
                     <td>
