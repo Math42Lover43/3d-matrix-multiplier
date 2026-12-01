@@ -6,8 +6,11 @@
         </title>
         <meta charset="utf-8">
         <style>
-            body {
+            body, input {
                 font-size: 18pt;
+            }
+            td {
+                text-align: center;
             }
             table {
                 border: 1px solid black;
@@ -18,25 +21,31 @@
         <div id="matrices">
 
         </div>
+        <button onclick="multiply()">
+            Multiply
+        </button>
+        <div id="product">
+
+        </div>
     </body>
     <script>
         var matrices = 0;
         function addmat() {
             matrices++;
-            document.getElementById("matrices").innerHTML += `<table>
+            document.getElementById("matrices").innerHTML += `<table style="padding-bottom: 10pt;">
                 <tr>
                     <td>
                         <table>
                             <tr>
                                 <td>
-                                    <input id="matrix${matrices}r1c1l1" type="number" value="1"/>
-                                    <input id="matrix${matrices}r1c2l1" type="number" value="0"/>
+                                    <input id="matrix${matrices}r1c1l1" value="1"/>
+                                    <input id="matrix${matrices}r1c2l1" value="0"/>
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <input id="matrix${matrices}r2c1l1" type="number" value="0"/>
-                                    <input id="matrix${matrices}r2c2l1" type="number" value="0"/>
+                                    <input id="matrix${matrices}r2c1l1" value="0"/>
+                                    <input id="matrix${matrices}r2c2l1" value="0"/>
                                 </td>
                             </tr>
                         </table>
@@ -45,14 +54,81 @@
                         <table>
                             <tr>
                                 <td>
-                                    <input id="matrix${matrices}r1c1l2" type="number" value="0"/>
-                                    <input id="matrix${matrices}r1c2l2" type="number" value="0"/>
+                                    <input id="matrix${matrices}r1c1l2" value="0"/>
+                                    <input id="matrix${matrices}r1c2l2" value="0"/>
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <input id="matrix${matrices}r2c1l2" type="number" value="0"/>
-                                    <input id="matrix${matrices}r2c2l2" type="number" value="1"/>
+                                    <input id="matrix${matrices}r2c1l2" value="0"/>
+                                    <input id="matrix${matrices}r2c2l2" value="1"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>`;
+        }
+        function multiply() {
+            var matrix = [
+                [
+                    [document.getElementById("matrix1r1c1l1"), document.getElementById("matrix1r1c2l1")],
+                    [document.getElementById("matrix1r2c1l1"), document.getElementById("matrix1r2c2l1")]
+                ],
+                [
+                    [document.getElementById("matrix1r1c1l2"), document.getElementById("matrix1r1c2l2")],
+                    [document.getElementById("matrix1r2c1l2"), document.getElementById("matrix1r2c2l2")]
+                ]
+            ];
+            // [layer, row, column]
+            matrix = [
+                [
+                    [`(${matrix[0][0][0]})(${document.getElementById("matrix2r1c1l1")}) + (${matrix[0][0][1]})(${document.getElementById("matrix2r1c2l1")}) + (${matrix[0][1][0]})(${document.getElementById("matrix2r2c1l1")}) + (${matrix[0][1][1]})(${document.getElementById("matrix2r2c2l1")})`, `(document.getElementById("matrix1r1c2l1"))(${document.getElementById("matrix2r1c1l1")}) + (${matrix[0][0][0]})(${document.getElementById("matrix2r1c2l1")}) + (document.getElementById("matrix1r2c2l1"))(${document.getElementById("matrix2r2c1l1")}) + (document.getElementById("matrix1r2c1l1"))(${document.getElementById("matrix2r2c2l1")})`],
+                    [`(${matrix[0][1][0]})(${document.getElementById("matrix2r1c1l1")}) + (${matrix[0][1][1]})(${document.getElementById("matrix2r1c2l1")}) + (${matrix[0][0][0]})(${document.getElementById("matrix2r2c1l1")}) + (${matrix[0][0][1]})(${document.getElementById("matrix2r2c2l1")})`, `(document.getElementById("matrix1r2c2l1"))(${document.getElementById("matrix2r1c1l1")}) + (document.getElementById("matrix1r2c1l1"))(${document.getElementById("matrix2r1c2l1")}) + (document.getElementById("matrix1r1c2l1"))(${document.getElementById("matrix2r2c1l1")}) + (${matrix[0][0][0]})(${document.getElementById("matrix2r2c2l1")})`]
+                ],
+                [
+                    [`(${matrix[1][0][0]})(${document.getElementById("matrix2r2c2l2")}) + (${matrix[1][0][1]})(${document.getElementById("matrix2r2c1l2")}) + (${matrix[1][1][0]})(${document.getElementById("matrix2r1c2l2")}) + (${matrix[1][1][1]})(${document.getElementById("matrix2r1c1l2")})`, `(${matrix[1][0][1]})(${document.getElementById("matrix2r2c2l2")}) + (${matrix[1][0][0]})(${document.getElementById("matrix2r2c1l2")}) + (${matrix[1][1][1]})(${document.getElementById("matrix2r1c2l2")}) + (${matrix[1][1][0]})(${document.getElementById("matrix2r1c1l2")})`],
+                    [`(${matrix[1][1][0]})(${document.getElementById("matrix2r2c2l2")}) + (${matrix[1][1][1]})(${document.getElementById("matrix2r2c1l2")}) + (${matrix[1][0][0]})(${document.getElementById("matrix2r1c2l2")}) + (${matrix[1][0][1]})(${document.getElementById("matrix2r1c1l2")})`, `(${matrix[1][1][1]})(${document.getElementById("matrix2r2c2l2")}) + (${matrix[1][1][0]})(${document.getElementById("matrix2r2c1l2")}) + (${matrix[1][0][1]})(${document.getElementById("matrix2r1c2l2")}) + (${matrix[1][0][0]})(${document.getElementById("matrix2r1c1l2")})`]
+                ]
+            ];
+            document.getElementById("product").innerHTML = `<table style="padding-bottom: 10pt;">
+                <tr>
+                    <td>
+                        <table>
+                            <tr>
+                                <td>
+                                    ${matrix[0][0][0]}
+                                </td>
+                                <td>
+                                    ${matrix[0][0][1]}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    ${matrix[0][1][0]}
+                                </td>
+                                <td>
+                                    ${matrix[0][1][1]}
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td>
+                        <table>
+                            <tr>
+                                <td>
+                                    ${matrix[1][0][0]}
+                                </td>
+                                <td>
+                                    ${matrix[1][0][1]}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    ${matrix[1][1][0]}
+                                </td>
+                                <td>
+                                    ${matrix[1][1][1]}
                                 </td>
                             </tr>
                         </table>
